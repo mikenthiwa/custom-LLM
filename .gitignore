@@ -1,0 +1,23 @@
+# Local environment and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# PyCharm starter script, IDE settings and macOS metadata
+/main.py
+.idea/
+.DS_Store
+
+# Local model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
