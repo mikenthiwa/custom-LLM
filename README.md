@@ -28,6 +28,9 @@ and training process behind language models.
 
 ## Model Architecture
 
+The current model uses 32-dimensional embeddings and has 15,119
+trainable parameters with the included corpus.
+
     Input Text
         ↓
     Tokenization
@@ -198,7 +201,7 @@ Generalization to unseen text has not yet been evaluated.
 - [x] Next-token prediction
 - [x] Training and backpropagation
 - [x] Text generation
-- [ ] Experiment with larger embedding dimensions
+- [x] Experiment with larger embedding dimensions
 - [ ] Multi-head attention
 - [ ] Multiple transformer blocks
 - [ ] Model checkpointing

@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from embeddings import create_embedding_table
+from embeddings import EMBEDDING_SIZE, create_embedding_table
 from tokenizer import CharacterTokenizer
 
 
@@ -69,7 +69,7 @@ def main() -> None:
     tokenizer = CharacterTokenizer(corpus_path.read_text(encoding="utf-8"))
     torch.manual_seed(42)
     model = TinyTransformer(
-        vocabulary_size=len(tokenizer.character_to_id), embedding_size=4, context_length=16
+        vocabulary_size=len(tokenizer.character_to_id), embedding_size=EMBEDDING_SIZE, context_length=16
     )
 
     text = "cat"

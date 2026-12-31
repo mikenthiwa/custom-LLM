@@ -10,6 +10,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from embeddings import EMBEDDING_SIZE
 from prediction import NextTokenModel
 from tokenizer import CharacterTokenizer
 
@@ -99,7 +100,9 @@ def main() -> None:
     # Keep this tiny CPU experiment repeatable and avoid excess thread overhead.
     torch.set_num_threads(1)
     torch.manual_seed(42)
-    model = NextTokenModel(len(tokenizer.character_to_id), embedding_size=4, context_length=context_length)
+    model = NextTokenModel(
+        len(tokenizer.character_to_id), embedding_size=EMBEDDING_SIZE, context_length=context_length
+    )
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
     print(f"Prompt: {args.prompt!r}")
     print(f"Before training: {generate_text(model, tokenizer, args.prompt, args.new_tokens)!r}", flush=True)

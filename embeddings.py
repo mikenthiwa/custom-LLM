@@ -7,6 +7,8 @@ from torch import nn
 
 from tokenizer import CharacterTokenizer
 
+EMBEDDING_SIZE = 32
+
 
 def create_embedding_table(vocabulary_size: int, embedding_size: int) -> nn.Embedding:
     # PyTorch initializes the table's trainable weights with random values.
@@ -20,8 +22,7 @@ def main() -> None:
 
     # A seed makes this demonstration's initial values reproducible.
     torch.manual_seed(42)
-    embedding_size = 4
-    table = create_embedding_table(len(tokenizer.character_to_id), embedding_size)
+    table = create_embedding_table(len(tokenizer.character_to_id), EMBEDDING_SIZE)
     
     text = "cat"
     token_ids = tokenizer.encode(text)

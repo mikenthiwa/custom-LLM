@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
+from embeddings import EMBEDDING_SIZE
 from tokenizer import CharacterTokenizer
 from transformer import TinyTransformer
 
@@ -33,7 +34,7 @@ def main() -> None:
     vocabulary_size = len(tokenizer.character_to_id)
 
     torch.manual_seed(42)
-    model = NextTokenModel(vocabulary_size, embedding_size=4, context_length=16)
+    model = NextTokenModel(vocabulary_size, embedding_size=EMBEDDING_SIZE, context_length=16)
     model.eval()
 
     text = "ca"
