@@ -2,18 +2,19 @@ import unittest
 
 import torch
 
+from embeddings import EMBEDDING_SIZE
 from transformer import TinyTransformer
 
 
 class TinyTransformerTests(unittest.TestCase):
     def setUp(self) -> None:
         torch.manual_seed(42)
-        self.model = TinyTransformer(vocabulary_size=10, embedding_size=4, context_length=6)
+        self.model = TinyTransformer(vocabulary_size=10, embedding_size=EMBEDDING_SIZE, context_length=6)
 
     def test_returns_one_contextual_vector_per_token(self) -> None:
         output = self.model(torch.tensor([[1, 2, 3], [4, 5, 6]]))
 
-        self.assertEqual(tuple(output.shape), (2, 3, 4))
+        self.assertEqual(tuple(output.shape), (2, 3, 32))
         self.assertTrue(torch.isfinite(output).all())
 
     def test_future_tokens_cannot_change_earlier_vectors(self) -> None:
